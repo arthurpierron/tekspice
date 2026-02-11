@@ -10,6 +10,9 @@
 #include "IComponent.hpp"
 #include <map>
 #include "gate.hpp"
+#include <vector>
+#include <stdexcept>
+#include <string>
 
 namespace nts
 {
@@ -24,6 +27,6 @@ namespace nts
 
     protected:
         nts::Tristate getLink(std::size_t pin) const;
-        std::map<std::size_t, std::pair<nts::IComponent *, std::size_t>> _links;
+        std::map<std::size_t, std::vector<std::pair<nts::IComponent *, std::size_t>>> _links;
     };
 }
