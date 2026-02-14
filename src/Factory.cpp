@@ -15,11 +15,9 @@
 #include "Factory.hpp"
 #include <iostream>
 #include <stdexcept>
-
-// Inclure tous tes composants ici
 #include "Components/InputComponent.hpp"
 #include "Components/AndComponent.hpp"
-// #include "Components/4081Component.hpp" etc...
+#include "Components/OutputComponent.hpp"
 
 namespace nts
 {
@@ -30,8 +28,9 @@ namespace nts
 
     void Factory::registerComponents()
     {
-        _creators["input"] = []() { return std::make_unique<InputComponent>(); };
-        _creators["and"] = []() { return std::make_unique<AndComponent>(); };
+        _creators["input"] = []() {return std::make_unique<InputComponent>();};
+        _creators["and"] = []() {return std::make_unique<AndComponent>();};
+        _creators["output"] = []() {return std::make_unique<OutputComponent>();};
     }
 
     std::unique_ptr<nts::IComponent> Factory::createComponent(const std::string &type)

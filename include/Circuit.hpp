@@ -17,7 +17,7 @@ namespace nts
 {
     class Circuit {
     public:
-        Circuit() = default;
+        Circuit() : _tick(0) {}
         ~Circuit() = default;
 
         void addComponent(const std::string &name, std::unique_ptr<nts::IComponent> component) {
@@ -36,7 +36,13 @@ namespace nts
             }
         }
 
+        std::size_t getTick() const {return _tick;}
+        void incrementTick() {_tick++;}
+
+        const std::map<std::string, std::unique_ptr<nts::IComponent>>& getComponents() const {return _components;}
+
     private:
+        std::size_t _tick;
         std::map<std::string, std::unique_ptr<nts::IComponent>> _components;
     };
 }

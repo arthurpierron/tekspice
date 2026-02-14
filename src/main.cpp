@@ -8,6 +8,7 @@
 #include <iostream>
 #include "Parser.hpp"
 #include "Circuit.hpp"
+#include "Shell.hpp"
 
 int main(int ac, char **av)
 {
@@ -19,7 +20,8 @@ int main(int ac, char **av)
     nts::Parser parser(circuit);
     try {
         parser.parseFile(av[1]);
-        
+        nts::Shell shell(circuit);
+        shell.run();
     } catch (const std::exception &e) {
         std::cerr << "Error: " << e.what() << std::endl;
         return 84;

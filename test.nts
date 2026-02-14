@@ -1,0 +1,11 @@
+# Un circuit de test AND complet
+.chipsets:
+input a
+input b
+and my_gate
+output s
+
+.links:
+a:1 my_gate:1
+b:1 my_gate:2
+my_gate:3 s:1
