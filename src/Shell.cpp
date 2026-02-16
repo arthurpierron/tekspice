@@ -10,6 +10,7 @@
 #include <csignal>
 #include "Components/InputComponent.hpp"
 #include "Components/OutputComponent.hpp"
+#include "Components/ClockComponent.hpp"
 
 static volatile sig_atomic_t is_looping = 0;
 
@@ -53,7 +54,7 @@ namespace nts
 
         std::cout << "input(s):" << std::endl;
         for (const auto& [name, comp] : _circuit.getComponents()) {
-            if (dynamic_cast<InputComponent*>(comp.get())) {
+            if (dynamic_cast<InputComponent*>(comp.get()) || dynamic_cast<ClockComponent*>(comp.get())) {
                 nts::Tristate val = comp->compute(1);
                 std::cout << "  " << name << ": ";
                 if (val == nts::True) {
@@ -113,7 +114,8 @@ namespace nts
             return;
         }
         auto *input = dynamic_cast<InputComponent*>(comp);
-        if (!input) {
+        auto *clock = dynamic_cast<ClockComponent*>(comp);
+        if (!input && !clock) {
             std::cout << "Error: '" << name << "' is not an input." << std::endl;
             return;
         }
@@ -122,13 +124,15 @@ namespace nts
             state = nts::True;
         } else if (valueStr == "0") {
             state = nts::False;
-        } else if (valueStr == "U") {
-            state = nts::Undefined;
-        } else {
+        } else if (valueStr == "U") state = nts::Undefined;
+        else {
             std::cout << "Error: invalid value '" << valueStr << "'. Use 1, 0 or U." << std::endl;
             return;
         }
-
-        input->setValue(state);
+        if (input) {
+            input->setValue(state);
+        } else if (clock) {
+            clock->setValue(state);
+        }
     }
 }
