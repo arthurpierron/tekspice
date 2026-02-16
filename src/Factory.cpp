@@ -21,6 +21,10 @@
 #include "Components/ClockComponent.hpp"
 #include "Components/TrueComponent.hpp"
 #include "Components/FalseComponent.hpp"
+#include "Components/OrComponent.hpp"
+#include "Components/XorComponent.hpp"
+#include "Components/NotComponent.hpp"
+
 
 namespace nts
 {
@@ -33,6 +37,9 @@ namespace nts
     {
         _creators["input"] = []() {return std::make_unique<InputComponent>();};
         _creators["and"] = []() {return std::make_unique<AndComponent>();};
+        _creators["or"] = []() {return std::make_unique<OrComponent>();};
+        _creators["xor"] = []() {return std::make_unique<XorComponent>();};
+        _creators["not"] = []() {return std::make_unique<NotComponent>();};
         _creators["output"] = []() {return std::make_unique<OutputComponent>();};
         _creators["clock"] = []() { return std::make_unique<ClockComponent>();};
         _creators["true"] = []() { return std::make_unique<TrueComponent>(); };
