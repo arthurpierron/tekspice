@@ -18,6 +18,9 @@
 #include "Components/InputComponent.hpp"
 #include "Components/AndComponent.hpp"
 #include "Components/OutputComponent.hpp"
+#include "Components/ClockComponent.hpp"
+#include "Components/TrueComponent.hpp"
+#include "Components/FalseComponent.hpp"
 
 namespace nts
 {
@@ -31,6 +34,9 @@ namespace nts
         _creators["input"] = []() {return std::make_unique<InputComponent>();};
         _creators["and"] = []() {return std::make_unique<AndComponent>();};
         _creators["output"] = []() {return std::make_unique<OutputComponent>();};
+        _creators["clock"] = []() { return std::make_unique<ClockComponent>();};
+        _creators["true"] = []() { return std::make_unique<TrueComponent>(); };
+        _creators["false"] = []() { return std::make_unique<FalseComponent>(); };
     }
 
     std::unique_ptr<nts::IComponent> Factory::createComponent(const std::string &type)
