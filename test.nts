@@ -1,6 +1,34 @@
+# Fichier de test pour les portes de base
+# On va tester AND, OR et NOT simultanément.
+
 .chipsets:
-clock my_clock
-output s
+# --- Entrées ---
+input a
+input b
+input c
+
+# --- Portes logiques ---
+and gate_and
+or  gate_or
+not gate_not
+
+# --- Sorties ---
+output out_and
+output out_or
+output out_not
 
 .links:
-my_clock:1 s:1
+# 1. Câblage du AND (a ET b)
+a:1 gate_and:1
+b:1 gate_and:2
+gate_and:3 out_and:1
+
+# 2. Câblage du OR (a OU b)
+# (On réutilise les mêmes entrées a et b, vive le fan-out !)
+a:1 gate_or:1
+b:1 gate_or:2
+gate_or:3 out_or:1
+
+# 3. Câblage du NOT (Inverseur de c)
+c:1 gate_not:1
+gate_not:2 out_not:1
