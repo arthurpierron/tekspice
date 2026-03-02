@@ -5,13 +5,6 @@
 ** Factory.cpp
 */
 
-/*
-** EPITECH PROJECT, 2026
-** nanotekspice
-** File description:
-** Factory implementation
-*/
-
 #include "Factory.hpp"
 #include <iostream>
 #include <stdexcept>
