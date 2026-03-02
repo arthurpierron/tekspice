@@ -1,27 +1,21 @@
-# Fichier de test pour le 4013 (Bascule D)
-# On utilise la Bascule 1 (Pins: D=5, CLK=3, SET=6, RESET=4, Q=1, ~Q=2)
+# Le test ultime du 4017
 
 .chipsets:
-# Entrées
-input data_in
-input my_clk
-input set_in
-input reset_in
+clock my_clk     
+input enable_in  
+input reset_in   
 
-# Puce
-4013 my_ff
+4017 counter     
 
-# Sorties
-output q_out
-output qb_out
+output out_q0  # Pin 3
+output out_q1  # Pin 2
+output out_q2  # Pin 4
 
 .links:
-# Branchement des entrées
-my_clk:1   my_ff:3
-reset_in:1 my_ff:4
-data_in:1  my_ff:5
-set_in:1   my_ff:6
+my_clk:1    counter:14
+enable_in:1 counter:13
+reset_in:1  counter:15
 
-# Branchement des sorties
-my_ff:1 q_out:1
-my_ff:2 qb_out:1
+counter:3   out_q0:1
+counter:2   out_q1:1
+counter:4   out_q2:1
