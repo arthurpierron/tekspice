@@ -27,6 +27,8 @@ namespace nts
         while (std::getline(file, line)) {
             parseLine(line);
         }
+        if (_circuit.getComponents().empty())
+            throw std::runtime_error("Invalid file: No components defined.");
     }
 
     void Parser::parseLine(std::string line)
@@ -74,6 +76,8 @@ namespace nts
         ss >> name;
         if (name.empty())
             throw std::runtime_error("Missing component name.");
+        if (_circuit.getComponent(name) != nullptr)
+            throw std::runtime_error("Duplicate component name: " + name);
         nts::Factory factory; 
         std::unique_ptr<nts::IComponent> newComp = factory.createComponent(type);
         _circuit.addComponent(name, std::move(newComp));
