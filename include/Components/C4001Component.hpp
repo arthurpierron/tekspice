@@ -11,9 +11,12 @@
 
 class C4001Component : public nts::AComponent {
     public:
-        C4001Component() = default;
+        C4001Component();
         ~C4001Component() override = default;
 
         void simulate(std::size_t tick) override;
         nts::Tristate compute(std::size_t pin) override;
+    private: 
+        std::map<std::size_t, bool> _computing;
+        std::map<std::size_t, nts::Tristate> _lastState;
 };

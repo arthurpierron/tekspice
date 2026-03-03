@@ -1,21 +1,23 @@
-# Le test ultime du 4017
+# Test d'une bascule RS (Boucle croisée) avec un 4001 (NOR)
 
 .chipsets:
-clock my_clk     
-input enable_in  
-input reset_in   
-
-4017 counter     
-
-output out_q0  # Pin 3
-output out_q1  # Pin 2
-output out_q2  # Pin 4
+input set_in
+input reset_in
+4001 my_nor
+output out_q
+output out_qb
 
 .links:
-my_clk:1    counter:14
-enable_in:1 counter:13
-reset_in:1  counter:15
+# Branchement des boutons
+reset_in:1 my_nor:1
+set_in:1   my_nor:6
 
-counter:3   out_q0:1
-counter:2   out_q1:1
-counter:4   out_q2:1
+# LA FAMEUSE BOUCLE (Cross-coupling)
+# On relie la sortie 4 sur l'entrée 2
+my_nor:4 my_nor:2
+# On relie la sortie 3 sur l'entrée 5
+my_nor:3 my_nor:5
+
+# Branchement des écrans pour lire le résultat
+my_nor:3 out_q:1
+my_nor:4 out_qb:1
