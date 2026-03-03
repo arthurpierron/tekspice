@@ -39,16 +39,14 @@ nts::Tristate C4001Component::compute(std::size_t pin)
     auto it = gateMap.find(pin);
     if (it != gateMap.end()) {
         auto [inA, inB] = it->second;
-        return nts::Gate::Nor(getLink(inA), getLink(inB));
+        result = nts::Gate::Nor(getLink(inA), getLink(inB));
     } else if (pin == 7 || pin == 14) {
         result = nts::Undefined;
     } else {
         _computing[pin] = false;
         return getLink(pin);
     }
-
     _lastState[pin] = result;
     _computing[pin] = false;
-
     return result;
 }
