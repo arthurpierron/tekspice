@@ -81,13 +81,14 @@ namespace nts
             }
         }
     }
-
     void Shell::simulate()
     {
         _circuit.incrementTick();
-
-        for (auto& [name, comp] : _circuit.getComponents()) {
-            comp->simulate(_circuit.getTick());
+        for (auto* gen : _circuit.getGenerators()) {
+            gen->simulate(_circuit.getTick());
+        }
+        for (auto* rec : _circuit.getReceivers()) {
+            rec->simulate(_circuit.getTick());
         }
     }
 

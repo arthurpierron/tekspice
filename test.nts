@@ -1,27 +1,23 @@
-# Fichier de test pour le 4013 (Bascule D)
-# On utilise la Bascule 1 (Pins: D=5, CLK=3, SET=6, RESET=4, Q=1, ~Q=2)
+# Test d'une bascule RS (Boucle croisée) avec un 4001 (NOR)
 
 .chipsets:
-# Entrées
-input data_in
-input my_clk
 input set_in
 input reset_in
-
-# Puce
-4013 my_ff
-
-# Sorties
-output q_out
-output qb_out
+4001 my_nor
+output out_q
+output out_qb
 
 .links:
-# Branchement des entrées
-my_clk:1   my_ff:3
-reset_in:1 my_ff:4
-data_in:1  my_ff:5
-set_in:1   my_ff:6
+# Branchement des boutons
+reset_in:1 my_nor:1
+set_in:1   my_nor:6
 
-# Branchement des sorties
-my_ff:1 q_out:1
-my_ff:2 qb_out:1
+# LA FAMEUSE BOUCLE (Cross-coupling)
+# On relie la sortie 4 sur l'entrée 2
+my_nor:4 my_nor:2
+# On relie la sortie 3 sur l'entrée 5
+my_nor:3 my_nor:5
+
+# Branchement des écrans pour lire le résultat
+my_nor:3 out_q:1
+my_nor:4 out_qb:1
