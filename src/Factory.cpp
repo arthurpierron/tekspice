@@ -24,6 +24,7 @@
 #include "Components/C4001Component.hpp"
 #include "Components/C4069Component.hpp"
 #include "Components/C4013Component.hpp"
+#include "Components/C4008Component.hpp"
 #include "Components/C4017Component.hpp"
 
 namespace nts
@@ -51,6 +52,7 @@ namespace nts
         _creators["4001"] = []() {return std::make_unique<C4001Component>();};
         _creators["4069"] = []() {return std::make_unique<C4069Component>();};
         _creators["4013"] = []() {return std::make_unique<C4013Component>();};
+        _creators["4008"] = []() {return std::make_unique<C4008Component>();};
         _creators["4017"] = []() {return std::make_unique<C4017Component>();};
     }
 
