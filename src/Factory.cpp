@@ -27,6 +27,7 @@
 #include "Components/C4008Component.hpp"
 #include "Components/C4017Component.hpp"
 #include "Components/C4094Component.hpp"
+#include "Components/C4040Component.hpp"
 
 namespace nts
 {
@@ -56,6 +57,7 @@ namespace nts
         _creators["4008"] = []() {return std::make_unique<C4008Component>();};
         _creators["4017"] = []() {return std::make_unique<C4017Component>();};
         _creators["4094"] = []() {return std::make_unique<C4094Component>();};
+        _creators["4040"] = []() {return std::make_unique<C4040Component>();};
     }
 
     std::unique_ptr<nts::IComponent> Factory::createComponent(const std::string &type)
